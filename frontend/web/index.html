@@ -9570,43 +9570,10 @@ function mostrarApp() {
     document.getElementById("header-role").textContent = u.role || "—";
 
 
-    // === BLOCO 5: esconder abas por role ===
-    const role = u.role || "membro";
-
-    // Aba Usuarios: so admin
     const tabUsuarios = document.getElementById("tab-usuarios");
-    if (tabUsuarios) {
-      tabUsuarios.style.display = (role === "admin") ? "inline-flex" : "none";
-    }
 
-    // Aba Igrejas: so admin
-    const tabIgrejas = document.querySelector('.tab[data-tab="igrejas"]');
-    if (tabIgrejas) {
-      tabIgrejas.style.display = (role === "admin") ? "inline-flex" : "none";
-    }
 
-    // Aba Cuidado: admin, pastor, lider (membro NAO ve)
-    const tabCuidado = document.querySelector('.tab[data-tab="cuidado"]');
-    if (tabCuidado) {
-      tabCuidado.style.display = (role === "membro") ? "none" : "inline-flex";
-    }
-
-    // === Drawer mobile (mesmas regras) ===
-    const drawerIgrejas = document.querySelector('.drawer-mobile-item[data-tab="igrejas"]');
-    if (drawerIgrejas) {
-      drawerIgrejas.style.display = (role === "admin") ? "flex" : "none";
-    }
-
-    const drawerCuidado = document.querySelector('.drawer-mobile-item[data-tab="cuidado"]');
-    if (drawerCuidado) {
-      drawerCuidado.style.display = (role === "membro") ? "none" : "flex";
-    }
-
-    const drawerUsuarios = document.getElementById("drawer-item-usuarios");
-    if (drawerUsuarios) {
-      drawerUsuarios.style.display = (role === "admin") ? "flex" : "none";
-    }
-    // === FIM BLOCO 5 ===
+    tabUsuarios.style.display = (u.role === "admin") ? "inline-flex" : "none";
 
 
   }
