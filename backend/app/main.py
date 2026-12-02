@@ -22,6 +22,9 @@ from app.core.exceptions.handlers import (
 )
 from app.core.logging.logger import logger
 
+# Importa todos os models para registra-los no Base.metadata
+from app.core.database import models  # noqa: F401
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
